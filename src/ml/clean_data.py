@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -6,28 +7,40 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 RAW_PATH = BASE_DIR / "data" / "raw" / "egypt_real_estate_listings.csv"
 PROCESSED_PATH = BASE_DIR / "data" / "processed" / "cleaned_listings.csv"
 
+# Phrases that contain "furnished" but mean something else (removed before classification)
+NOT_FURNISHED_PATTERN = (
+    r"semi[\s\-]?furnished|un[\s\-]?furnished|not\s+furnished|"
+    r"غير مفروش|نصف مفروش|شبه مفروش"
+)
+
 
 def extract_finishing(text: str) -> str:
     t = str(text).lower()
-    if any(k in t for k in ["core & shell", "core and shell", "unfinished", "red brick", "بدون تشطيب"]):
+    t = re.sub(NOT_FURNISHED_PATTERN, " ", t)
+
+    if re.search(r"\b(core\s*&?\s*shell|core\s+and\s+shell|unfinished|red\s+brick)\b", t) or "بدون تشطيب" in t:
         return "Core & Shell"
-    if any(k in t for k in ["semi finished", "semi-finished", "نصف تشطيب"]):
+    if re.search(r"\bsemi[\s\-]?finished\b", t) or "نصف تشطيب" in t:
         return "Semi Finished"
-    if any(k in t for k in ["furnished", "مفروش"]):
+    if re.search(r"\bfurnished\b", t) or "مفروش" in t:
         return "Furnished"
-    if any(k in t for k in ["fully finished", "super lux", "ultra lux", "تشطيب كامل", "سوبر لوكس"]):
+    if re.search(r"\b(fully\s+finished|super\s+lux|ultra\s+lux)\b", t) or any(
+        k in t for k in ["تشطيب كامل", "سوبر لوكس"]
+    ):
         return "Fully Finished"
     return "Not Specified"
 
 
 def split_location(loc: str) -> pd.Series:
+    """Expected format: Compound, District, City, Governorate (compound first, governorate last)."""
     if pd.isna(loc) or not str(loc).strip():
-        return pd.Series(["Unknown", "Unknown", "Non-Compound"])
+        return pd.Series(["Unknown", "Unknown", "Unknown", "Non-Compound"])
     parts = [p.strip() for p in str(loc).split(",") if p.strip()]
     governorate = parts[-1] if len(parts) >= 1 else "Unknown"
     city = parts[-2] if len(parts) >= 2 else governorate
+    district = parts[-3] if len(parts) >= 4 else city
     compound = parts[0] if len(parts) >= 3 else "Non-Compound"
-    return pd.Series([governorate, city, compound])
+    return pd.Series([governorate, city, district, compound])
 
 
 def clean_dataset() -> None:
@@ -35,20 +48,30 @@ def clean_dataset() -> None:
     df = pd.read_csv(RAW_PATH)
     initial_rows = len(df)
 
-    # 1. Remove duplicate URLs
-    df = df.drop_duplicates(subset=["url"]).copy()
+    # Diagnostic: check that the location format matches split_location's assumption
+    print("\nLocation parts distribution (number of commas + 1):")
+    print((df["location"].astype(str).str.count(",") + 1).value_counts().sort_index().to_string())
+    print()
 
-    # 2. Clean Target (price) and drop missing prices
+    # 1. Remove exact duplicate URLs
+    df = df.drop_duplicates(subset=["url"]).copy()
+    after_url_dedup = len(df)
+    print(f"Removed {initial_rows - after_url_dedup} duplicate URLs.")
+
+    # 2. Clean target (price), including any 'EGP' prefix/suffix
     df["price"] = (
         df["price"]
         .astype(str)
+        .str.replace("EGP", "", case=False, regex=False)
         .str.replace(",", "", regex=False)
         .str.strip()
     )
     df["price"] = pd.to_numeric(df["price"], errors="coerce")
+    before_price_drop = len(df)
     df = df.dropna(subset=["price"]).copy()
+    print(f"Removed {before_price_drop - len(df)} rows with missing/invalid price.")
 
-    # 3. Clean down_payment (remove 'EGP' and commas, fill NaN with 0)
+    # 3. Clean down_payment
     df["down_payment"] = (
         df["down_payment"]
         .astype(str)
@@ -61,13 +84,14 @@ def clean_dataset() -> None:
     # 4. Clean property type
     df["type"] = df["type"].fillna("Unknown").astype(str).str.strip()
 
-    # 5. Extract area in sqm from '1,507 sqft / 140 sqm'
+    # 5. Extract area in sqm and drop rows without area (avoid distorting the main feature)
     size_sqm = df["size"].astype(str).str.extract(r"([\d,\.]+)\s*sqm", expand=False)
     df["size_sqm"] = pd.to_numeric(size_sqm.str.replace(",", "", regex=False), errors="coerce")
-    df["size_sqm"] = df["size_sqm"].fillna(df.groupby("type")["size_sqm"].transform("median"))
-    df["size_sqm"] = df["size_sqm"].fillna(df["size_sqm"].median())
+    before_size_drop = len(df)
+    df = df.dropna(subset=["size_sqm"]).copy()
+    print(f"Removed {before_size_drop - len(df)} rows with missing size_sqm.")
 
-    # 6. Extract bedrooms_num and has_maid_room
+    # 6. Extract bedrooms_num and has_maid_room (NaNs are imputed inside the model Pipeline)
     bed_str = df["bedrooms"].astype(str)
     df["has_maid_room"] = bed_str.str.contains("maid", case=False, na=False).astype(int)
     bed_num = (
@@ -75,14 +99,10 @@ def clean_dataset() -> None:
         .str.extract(r"(\d+)", expand=False)
     )
     df["bedrooms_num"] = pd.to_numeric(bed_num, errors="coerce")
-    df["bedrooms_num"] = df["bedrooms_num"].fillna(df.groupby("type")["bedrooms_num"].transform("median"))
-    df["bedrooms_num"] = df["bedrooms_num"].fillna(df["bedrooms_num"].median()).round().astype(int)
 
-    # 7. Extract bathrooms_num
+    # 7. Extract bathrooms_num (NaNs are imputed inside the model Pipeline)
     bath_num = df["bathrooms"].astype(str).str.extract(r"(\d+)", expand=False)
     df["bathrooms_num"] = pd.to_numeric(bath_num, errors="coerce")
-    df["bathrooms_num"] = df["bathrooms_num"].fillna(df.groupby("type")["bathrooms_num"].transform("median"))
-    df["bathrooms_num"] = df["bathrooms_num"].fillna(df["bathrooms_num"].median()).round().astype(int)
 
     # 8. Clean payment_method
     df["payment_method"] = np.where(
@@ -91,15 +111,19 @@ def clean_dataset() -> None:
         df["payment_method"],
     )
 
-    # 9. Split location into governorate, city, compound
-    df[["governorate", "city", "compound"]] = df["location"].apply(split_location)
+    # 9. Split location into governorate, city, district, compound
+    df[["governorate", "city", "district", "compound"]] = df["location"].apply(split_location)
 
-    # 10. Extract finishing and key amenities from description
+    # 10. Extract finishing and amenities from description
     desc = df["description"].fillna("").astype(str)
     df["finishing"] = desc.apply(extract_finishing)
-    df["has_pool"] = desc.str.contains(r"pool|حمام سباحة", case=False, regex=True).astype(int)
-    df["has_garden"] = desc.str.contains(r"garden|حديقة", case=False, regex=True).astype(int)
-    df["sea_view"] = desc.str.contains(r"sea view|lagoon|beach|بحر", case=False, regex=True).astype(int)
+    df["has_pool"] = desc.str.contains(r"\bpools?\b|حمام سباحة|حمامات سباحة", case=False, regex=True).astype(int)
+    df["has_garden"] = desc.str.contains(r"\bgardens?\b|حديقة|حدائق", case=False, regex=True).astype(int)
+    df["sea_view"] = desc.str.contains(
+        r"\b(sea\s+view|view\s+on\s+sea|direct\s+sea|lagoon\s+view)\b|إطلالة على البحر|فيو بحر",
+        case=False,
+        regex=True,
+    ).astype(int)
 
     # 11. Parse available_from date
     avail_dt = pd.to_datetime(df["available_from"], errors="coerce")
@@ -107,7 +131,9 @@ def clean_dataset() -> None:
     df["available_month"] = avail_dt.dt.month.fillna(9).astype(int)
 
     # 12. Filter unrealistic scraping outliers
+    # NOTE: this filter uses price_per_sqm, so reported metrics are for the filtered dataset only
     df["price_per_sqm"] = df["price"] / df["size_sqm"]
+    before_outlier_drop = len(df)
     df = df[
         (df["price"] >= 200_000)
         & (df["price"] <= 400_000_000)
@@ -116,12 +142,31 @@ def clean_dataset() -> None:
         & (df["price_per_sqm"] >= 2_000)
         & (df["price_per_sqm"] <= 350_000)
     ].copy()
+    print(f"Removed {before_outlier_drop - len(df)} outlier rows.")
 
-    # Keep clean modeling columns (drop price_per_sqm before saving to avoid target leakage)
+    # 13. Deduplicate identical listings posted under different URLs (prevents train/test leakage)
+    # NOTE: this may also drop genuinely identical units in the same compound; acceptable trade-off
+    dedup_subset = [
+        "type",
+        "governorate",
+        "city",
+        "district",
+        "compound",
+        "size_sqm",
+        "bedrooms_num",
+        "bathrooms_num",
+        "finishing",
+        "price",
+    ]
+    before_prop_dedup = len(df)
+    df = df.drop_duplicates(subset=dedup_subset).copy()
+    print(f"Removed {before_prop_dedup - len(df)} duplicate property listings (different URLs).")
+
     final_cols = [
         "type",
         "governorate",
         "city",
+        "district",
         "compound",
         "size_sqm",
         "bedrooms_num",
@@ -144,11 +189,10 @@ def clean_dataset() -> None:
 
     print("\n=== Cleaning Completed Successfully ===")
     print(f"Initial rows : {initial_rows}")
-    print(f"Cleaned rows : {len(cleaned_df)} (Removed {initial_rows - len(cleaned_df)} invalid/outlier rows)")
-    print(f"Nulls left   : {cleaned_df.isnull().sum().sum()}")
+    print(f"Cleaned rows : {len(cleaned_df)} (Total removed: {initial_rows - len(cleaned_df)})")
     print(f"Saved to     : {PROCESSED_PATH}")
-    print("\n=== Sample Cleaned Data ===")
-    print(cleaned_df.head(5).to_string())
+    print("\nFinishing distribution:")
+    print(cleaned_df["finishing"].value_counts().to_string())
 
 
 if __name__ == "__main__":

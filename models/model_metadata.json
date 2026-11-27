@@ -1,10 +1,19 @@
 {
   "best_model": "XGBoost_Regressor",
-  "r2_score": 0.7875,
+  "cv_rmsle": 0.4339,
+  "cv_r2_score": 0.7608,
+  "test_r2_score": 0.7589,
+  "test_mae_egp": 4880119.67,
+  "test_medae_egp": 2345187.12,
+  "test_rmsle": 0.4381,
+  "test_mape_percent": 37.98,
+  "range_ratio_low": 0.594,
+  "range_ratio_high": 1.5921,
   "feature_columns": [
     "type",
     "governorate",
     "city",
+    "district",
     "compound",
     "size_sqm",
     "bedrooms_num",
@@ -16,6 +25,12 @@
     "sea_view",
     "payment_method"
   ],
+  "library_versions": {
+    "scikit_learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "pandas": "3.1.1",
+    "joblib": "1.6.0"
+  },
   "types": [
     "Apartment",
     "Bulk Sale Unit",
@@ -154,6 +169,397 @@
     ],
     "Suez": [
       "Al Ain Al Sokhna"
+    ]
+  },
+  "districts_by_city": {
+    "10th of Ramadan City": [
+      "10th of Ramadan City",
+      "Neighborhood 26"
+    ],
+    "6 October City": [
+      "1st District",
+      "26th of July Corridor",
+      "2nd District",
+      "3rd District",
+      "5th District",
+      "6 October City",
+      "6 October Compounds",
+      "6 October- Wadi El Natroun Road",
+      "6th District",
+      "9th District",
+      "Al Motamayez District",
+      "Al Wahat Road",
+      "Cairo Alexandria Desert Road",
+      "Fayoum Desert road",
+      "Gamal Abdel-Nasser Axis",
+      "Green Belt",
+      "Hadayek October",
+      "New October City",
+      "Northern Expansions",
+      "Ring Road",
+      "South Dahshur Link",
+      "West Somid"
+    ],
+    "Al Agouza": [
+      "Al Agouza"
+    ],
+    "Al Ain Al Sokhna": [
+      "Al Ain Al Sokhna",
+      "La Vista",
+      "Mountain view",
+      "Porto Sokhna",
+      "Romance",
+      "Stella Di Mare"
+    ],
+    "Al Alamein": [
+      "Al Alamein",
+      "Marina",
+      "New Alamein City"
+    ],
+    "Al Berollos": [
+      "Balteem"
+    ],
+    "Al Mansoura": [
+      "Al Mansoura"
+    ],
+    "Alexandria Compounds": [
+      "Alexandria Compounds",
+      "Sawary"
+    ],
+    "Aswan": [
+      "Aswan"
+    ],
+    "Badr City": [
+      "Badr City"
+    ],
+    "Borg El Arab City": [
+      "Borg El Arab"
+    ],
+    "Cairo - Ismailia Desert Road": [
+      "Cairo - Ismailia Desert Road"
+    ],
+    "Cairo Alexandria Desert Road": [
+      "Cairo Alexandria Desert Road"
+    ],
+    "Coast Heights": [
+      "Coast Heights"
+    ],
+    "Coronado": [
+      "Coronado"
+    ],
+    "Dokki": [
+      "Dokki"
+    ],
+    "El Khalifa": [
+      "Al Abageyah"
+    ],
+    "El Nozha": [
+      "El Hegaz Square",
+      "El Nozha",
+      "Heliopolis Square",
+      "Sheraton Al Matar",
+      "Triumph Square"
+    ],
+    "Fuka": [
+      "Fuka"
+    ],
+    "Ganoub El Giza": [
+      "Giza District"
+    ],
+    "Hacienda": [
+      "Hacienda"
+    ],
+    "Hadayek El Ahram": [
+      "Hadayek El Ahram"
+    ],
+    "Hay Al Amereyah": [
+      "Hay Al Amereyah",
+      "King Mariout"
+    ],
+    "Hay Awal El Montazah": [
+      "Hay Awal El Montazah",
+      "Miami",
+      "Seyouf",
+      "Sidi Beshr"
+    ],
+    "Hay El Haram": [
+      "El Haram",
+      "Faisal",
+      "Hay El Haram"
+    ],
+    "Hay El Maadi": [
+      "Degla",
+      "Hadayek El Maadi",
+      "Hay El Maadi",
+      "Maadi",
+      "New Maadi",
+      "Zahraa El Maadi"
+    ],
+    "Hay El Manial": [
+      "El Manial",
+      "Hay El Manial"
+    ],
+    "Hay Masr El Kadima": [
+      "Athar El Nabi",
+      "El Fustat ( Coptic Cairo )"
+    ],
+    "Hay Sharq": [
+      "Backus",
+      "Bolkly",
+      "Cleopatra",
+      "Fleming",
+      "Glim",
+      "Hay Sharq",
+      "Janaklees",
+      "Laurent",
+      "Mustafa Kamel",
+      "Nozha",
+      "Roushdy",
+      "Saba Basha",
+      "San Stefano",
+      "Sidi Gaber",
+      "Smouha",
+      "Sporting",
+      "Stanley",
+      "Tharwat",
+      "Zezenia"
+    ],
+    "Hay Shobra": [
+      "Rod El Farag"
+    ],
+    "Hay Than El Montazah": [
+      "Al Maamoura",
+      "Al-Montaza Palace",
+      "Asafra",
+      "El Mandara",
+      "El Montazah",
+      "Hay Than El Montazah"
+    ],
+    "Hay Wasat": [
+      "Camp Chezar",
+      "Hay Wasat",
+      "Ibrahimia",
+      "Moharam Bek",
+      "Raml Station",
+      "Waboor Elmayah"
+    ],
+    "Heliopolis - Masr El Gedida": [
+      "Al Gamea Square",
+      "Almazah",
+      "Ard El Golf",
+      "El Ismailia Square",
+      "El Korba",
+      "Heliopolis - Masr El Gedida",
+      "Roxy"
+    ],
+    "Hurghada": [
+      "Aka Square",
+      "Al Gouna",
+      "Hurghada",
+      "Hurghada Resorts",
+      "Intercontinental District",
+      "Makadi",
+      "Mubarak Neighborhood",
+      "Safaga",
+      "Sahl Hasheesh",
+      "Sheraton Rd",
+      "Youssef Afifi Road"
+    ],
+    "Imbaba": [
+      "Tag Ad Dewal"
+    ],
+    "Luxor": [
+      "Luxor"
+    ],
+    "Madinaty": [
+      "Madinaty"
+    ],
+    "Markaz Al Hamam": [
+      "Bungalows",
+      "Markaz Al Hamam",
+      "Marseilia",
+      "Mena",
+      "Nice"
+    ],
+    "Marsa Alam": [
+      "Marsa Naqari"
+    ],
+    "Marsa Matrouh": [
+      "Marsa Matrouh"
+    ],
+    "Mohandessin": [
+      "Mohandessin"
+    ],
+    "Mokattam": [
+      "Al Hadaba Al Olya",
+      "Al Hadaba Al Wosta",
+      "Mokattam",
+      "Uptown Cairo"
+    ],
+    "Mostakbal City - Future City": [
+      "Mostakbal City - Future City",
+      "Mostakbal City Compounds"
+    ],
+    "Nasr City": [
+      "10th Zone",
+      "1st Zone",
+      "6th District",
+      "6th Zone",
+      "7th District",
+      "8th Zone",
+      "9th Zone",
+      "Al Nadi Al Ahly",
+      "Gameat Al Azhar",
+      "Masaken Al Mohandesin",
+      "Nasr City",
+      "Nasr City Compounds",
+      "Rabaa Al Adaweyah",
+      "Zahraa Madinat Nasr"
+    ],
+    "New Cairo City": [
+      "Abou El Houl",
+      "Al Andalus District",
+      "Al Narges",
+      "Al Rehab",
+      "El Banafseg",
+      "El Katameya",
+      "El Lotus",
+      "El Yasmeen",
+      "Ext North Inves Area",
+      "Ganoob El Acadimia",
+      "New Cairo City",
+      "North Investors Area",
+      "South Investors Area",
+      "The 1st Settlement",
+      "The 3rd Settlement",
+      "The 5th Settlement",
+      "The 6th Settlement"
+    ],
+    "New Capital City": [
+      "Downtown Area",
+      "Financial District",
+      "New Capital City",
+      "New Capital Compounds",
+      "R7",
+      "R8"
+    ],
+    "New Damietta": [
+      "New Damietta"
+    ],
+    "New Heliopolis": [
+      "6th District",
+      "New Heliopolis",
+      "New Heliopolis Compounds"
+    ],
+    "New Mansoura": [
+      "New Mansoura"
+    ],
+    "New Obour City": [
+      "New Obour City"
+    ],
+    "New asyut": [
+      "New asyut"
+    ],
+    "Noor City": [
+      "Noor City"
+    ],
+    "North Coast Resorts": [
+      "North Coast Resorts"
+    ],
+    "Nyoum Asyut": [
+      "Nyoum Asyut"
+    ],
+    "Obour City": [
+      "1st District",
+      "3rd District",
+      "5th District",
+      "6th District",
+      "9th District",
+      "Family Housing",
+      "Golf City",
+      "Obour City",
+      "Obour Market"
+    ],
+    "Qesm Ad Dabaah": [
+      "La Vista",
+      "Qesm Ad Dabaah"
+    ],
+    "Qesm Borg El Arab": [
+      "Diplomatic",
+      "Qesm Borg El Arab"
+    ],
+    "Qesm Marsa Matrouh": [
+      "Qesm Marsa Matrouh"
+    ],
+    "Ras Al Hekma": [
+      "Ras Al Hekma"
+    ],
+    "Ras Sedr": [
+      "Raas Matarma",
+      "Ras Sedr"
+    ],
+    "Ring Road": [
+      "Ring Road"
+    ],
+    "Sharm El Sheikh": [
+      "Sharm El Sheikh"
+    ],
+    "Sheikh Zayed City": [
+      "10th District",
+      "11th District",
+      "12th District",
+      "13th District",
+      "14th District",
+      "15th District",
+      "16th District",
+      "17th District",
+      "26th of July Corridor",
+      "2nd District",
+      "4th District",
+      "5th District",
+      "6th District",
+      "7th District",
+      "8th District",
+      "9th District",
+      "Al Shabab St.",
+      "New Zayed City",
+      "Riviera City",
+      "Sheikh Zayed City",
+      "Sheikh Zayed Compounds",
+      "Tiamo City",
+      "Waslet Dahshur Road"
+    ],
+    "Shobra Al Khaimah": [
+      "Shobra Al Khaimah"
+    ],
+    "Shorouk City": [
+      "1st Area",
+      "1st District East",
+      "2nd Area",
+      "2nd District East",
+      "2nd District West",
+      "3rd Area",
+      "3rd District East",
+      "3rd District West",
+      "4th Area",
+      "4th District West",
+      "5th District",
+      "7th Area",
+      "8th District",
+      "El Shorouk Compounds",
+      "Shorouk City"
+    ],
+    "Sidi Abdel Rahman": [
+      "Sidi Abdel Rahman"
+    ],
+    "Sidi Heneish": [
+      "Sidi Heneish"
+    ],
+    "Silver Beach": [
+      "Silver Beach"
+    ],
+    "Zamalek": [
+      "Zamalek"
     ]
   },
   "compounds_by_city": {
