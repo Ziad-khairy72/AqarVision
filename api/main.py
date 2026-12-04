@@ -7,12 +7,14 @@ from typing import Any, Literal
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from PIL import UnidentifiedImageError
 from pydantic import BaseModel, Field
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
+from src.cv.predict import predict_image
 from src.ml.predict import get_metadata, predict_price
 
 logging.basicConfig(level=logging.INFO)
@@ -20,6 +22,7 @@ logger = logging.getLogger("aqarvision.api")
 
 ALLOWED_IMAGE_TYPES = {"image/jpeg", "image/png", "image/webp"}
 MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024  # 5 MB
+CV_CONFIDENCE_THRESHOLD = 0.5
 
 app = FastAPI(
     title="AqarVision AI API",
@@ -102,10 +105,15 @@ class ChatResponse(BaseModel):
 
 class ImageAnalysisResponse(BaseModel):
     filename: str | None
-    content_type: str | None
     size_bytes: int
-    analysis: str
-    status: str
+    room_type: str
+    room_confidence: float
+    style: str
+    style_confidence: float
+    confidence: float
+    room_probs: dict[str, float]
+    style_probs: dict[str, float]
+    is_confident: bool
 
 
 class StatusResponse(BaseModel):
@@ -164,13 +172,22 @@ def analyze_property_image(file: UploadFile = File(...)):
     if len(image_bytes) > MAX_IMAGE_SIZE_BYTES:
         raise HTTPException(status_code=413, detail="Image too large. Maximum allowed size is 5MB.")
 
-    # TODO (Shahd): Verify actual image content (e.g., PIL Image.open) and pass `image_bytes` to CV model
+    try:
+        result = predict_image(image_bytes)
+    except UnidentifiedImageError as exc:
+        raise HTTPException(status_code=400, detail="Invalid or corrupted image file.") from exc
+    except FileNotFoundError as exc:
+        logger.exception("CV model file not found")
+        raise HTTPException(status_code=503, detail="Image analysis model is not available.") from exc
+    except Exception as exc:
+        logger.exception("Unexpected error during image analysis")
+        raise HTTPException(status_code=500, detail="Internal error while analyzing the image.") from exc
+
     return {
         "filename": file.filename,
-        "content_type": file.content_type,
         "size_bytes": len(image_bytes),
-        "analysis": "[CV Placeholder] سيتم ربط موديل تحليل صور العقارات والتشطيب هنا.",
-        "status": "placeholder",
+        "is_confident": result["confidence"] >= CV_CONFIDENCE_THRESHOLD,
+        **result,
     }
 
 

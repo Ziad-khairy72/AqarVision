@@ -1,0 +1,5 @@
+{
+  "room_types": ["bathroom", "bedroom", "kitchen", "living_room"],
+  "styles": ["boho", "industrial", "minimalist", "modern", "scandinavian"],
+  "note": "encoded_label = room_type_index * 5 + style_index (matches train/val/test CSVs)"
+}

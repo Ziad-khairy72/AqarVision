@@ -1,0 +1,1 @@
+"""Computer Vision module for room type and interior style classification."""
