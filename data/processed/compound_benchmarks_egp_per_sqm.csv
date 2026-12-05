@@ -1,0 +1,98 @@
+city,compoundName,developerName,listingCount,medianPricePerSqmEgp,avgPricePerSqmEgp,avgPricePerSqmUsd,medianUnitPriceEgp,avgDownPaymentPercent,avgInstallmentYears
+Alexandria,(General City Benchmark),,97,45343,50551,1011,7000000,12.1,7.8
+Madinaty,Madinaty,Talaat Moustafa Group (TMG),48,63435,76657,1533,9000000,6,8.5
+Alexandria,Sawary,Saudi Egyptian Developers (SED),34,69596,71162,1423,12570500,10,4.7
+Red Sea,(General City Benchmark),,31,91000,85140,1703,8775000,,
+Cairo,(General City Benchmark),,25,52941,58147,1163,13000000,20.6,15
+New Capital,(General City Benchmark),,23,43120,43188,864,5390000,8.2,10.5
+New Cairo,Madinaty,Talaat Moustafa Group (TMG) Holding,23,95763,105105,2102,10069753,17.3,10.1
+Cairo,SODIC East,SODIC,22,68967,67451,1349,10375000,8.6,11.2
+North Coast,(General City Benchmark),,20,62120,96374,1927,10975000,9.7,9
+Sheikh Zayed,(General City Benchmark),,18,70317,69802,1396,12304540,,
+6th of October,(General City Benchmark),,15,23892,37890,758,3759000,10.1,10
+New Cairo,(General City Benchmark),,14,39255,59549,1191,8150000,7,6
+Mostakbal City,Sarai,Madinet Masr (MNHD),14,56516,60892,1218,10625000,5,12
+New Capital,La Vista City,La Vista Developments,11,75000,84181,1684,23500000,10,
+Ain Sokhna,Azha,Madaar Development,11,87000,88959,1779,9000000,,
+Mostakbal City,(General City Benchmark),,10,56914,64046,1281,9617500,5,8
+Mostakbal City,Madinaty,Talaat Moustafa Group (TMG),10,38568,41879,838,3885000,7.4,12
+6th of October,O West,Orascom Development,9,71166,70106,1402,10000000,,
+Ain Sokhna,IL Monte Galala,Tatweer Misr,9,48192,48738,975,5200000,,
+Red Sea,Encore,Hassan Allam Properties,8,270410,262729,5255,33600000,5,6
+New Cairo,Hyde Park,Hyde Park Developments,7,82708,77776,1556,15880000,5,10
+Sheikh Zayed,Solana,Ora Developers,7,97560,96038,1921,20000000,5,10
+Alexandria,Zed,Ora Developers,6,52406,53056,1061,9100000,,
+Alexandria,Palm Hills,Palm Hills Developments,6,80185,87299,1746,24500000,,4
+Sheikh Zayed,Zed,Ora Developers,6,85782,87342,1747,9000435,10,6.5
+Sheikh Zayed,Zed West,Ora Developers,6,125620,122567,2451,14000000,,10
+New Capital,Celia,Talaat Moustafa Group (TMG),6,47957,51518,1030,6031345,,
+Mostakbal City,Bloomfields,Tatweer Misr,6,32820,33141,663,4450000,,1
+Mostakbal City,Capital Gardens Palm Hills,Palm Hills Developments,6,40314,39355,787,8000000,,
+Cairo,Skyline,Morshedy Group,6,74550,74550,1491,8023500,5,12
+Cairo,Redwood Tower,A Capital Holding,6,173706,169867,3397,15378500,10,6
+North Coast,Marassi,Emaar Misr,5,144859,198695,3974,29000000,5.8,8
+New Cairo,Mivida,Al-Futtaim Group,5,114285,103949,2079,18600000,,
+6th of October,Sun Capital,Arabia Holding,5,63243,71952,1439,11700000,27.5,6.3
+Ain Sokhna,(General City Benchmark),,5,47272,44873,897,5250000,,
+Ain Sokhna,Porto Sokhna,Amer Group,5,19117,28368,567,1950000,,7
+New Cairo,MOTION COLLECTION,Biography Developments,4,70909,70472,1409,4650000,5,10
+New Cairo,Befit living,Paragon Adeer,4,105078,106062,2121,8670000,5,10
+North Coast,Hacienda Bay,Palm Hills Developments,4,90617,96773,1935,18000000,,
+North Coast,Fouka Bay,Tatweer Misr,4,79019,76647,1533,9040000,5,
+6th of October,Palm Hills,Palm Hills Developments,4,60256,73090,1462,10964000,5,8
+Sheikh Zayed,Belle Vie,Emaar Misr,4,134541,128711,2574,29000000,,
+New Cairo,La Mirada,Grand Plaza For Real estate and Touristic Development,3,81596,75394,1508,20970271,8.7,10.3
+New Cairo,The Valleys -Phase 3,Hassan Allam Properties,3,152000,156093,3122,30400000,5,9
+6th of October,Zed,Ora Developers,3,19841,24061,481,1250000,,
+Mostakbal City,L'avenir,,3,35625,35744,715,5700000,,
+Ain Sokhna,Jura Phase 2,J Communities,3,91816,92123,1842,7804360,40,4
+Ain Sokhna,Tamera,Lasirena Group,3,64094,70992,1420,10255000,20,6
+Ain Sokhna,Boho El Sokhna,Atric Developments,3,108007,119365,2387,13770800,10,6
+Ain Sokhna,Blumar El Sokhna,Wadi Degla Developments,3,59231,56648,1133,7700000,,
+Ain Sokhna,Capella-The Groove,DM DEVELOPMENT,3,101371,94633,1893,19970000,10,8.7
+Cairo,The Signature Tower,A Capital Holding,3,154093,167656,3353,14947000,10,6
+Sheikh Zayed,Cairo Gate,Emaar Misr,3,93939,83213,1664,19000000,,
+Red Sea,Fanadir Shores,Orascom Development Egypt,3,11532,11193,224,3252000,15,5
+Red Sea,Makadi Heights,Orascom Development,3,183673,180654,3613,20800000,,
+Giza,(General City Benchmark),,2,56619,56619,1132,7657000,,7
+Sheikh Zayed,Waterway West,The Waterway Developments,2,112472,112472,2249,12700000,10,8.5
+Sheikh Zayed,NAVY 26,Housing and Development Properties HDP,2,105000,105000,2100,3150000,8,8
+Sheikh Zayed,Etapa Square,City Edge Developments,2,162518,162518,3250,12600338,5,5
+Sheikh Zayed,The Flow,Zaya Development,2,38473,38473,769,2502967,10,9.5
+Sheikh Zayed,WESTRICT,The Land Developers (TLD),2,102873,102873,2057,10395000,5,10
+Sheikh Zayed,Elevation,Somow Developments,2,58319,58319,1166,17000000,10,8
+North Coast,Marina,Various,2,373363,373363,7467,203750000,5.3,
+North Coast,Golf Porto Marina,Amer Group,2,48333,48333,967,4025000,,6
+North Coast,Silver Beach,Ora Developers,2,94373,94373,1887,9185000,,
+New Cairo,Palm Hills New Cairo,Palm Hills Developments,2,101199,101199,2024,22308000,3,7.5
+New Cairo,District 5,Marakez,2,121073,121073,2421,17650000,10,7
+New Cairo,El Patio,La Vista Developments,2,68823,68823,1376,9750000,,
+New Cairo,Zed,Ora Developers,2,43927,43927,879,18000000,,
+Sheikh Zayed,The Waterway,The Waterway Developments,2,99000,99000,1980,16038000,,
+New Capital,Al Rehab,Talaat Moustafa Group (TMG),2,47770,47770,955,5850000,,
+New Capital,Palm Hills,Palm Hills Developments,2,97096,97096,1942,23000000,1.9,
+New Cairo,Park Central Terraces,Hassan Allam Properties,2,90714,90714,1814,10150000,5,10
+6th of October,Mountain View Chill Out Park,Mountain View,2,48333,48333,967,15425000,,5
+6th of October,New Giza,New Giza Developments,2,82959,82959,1659,18500000,,
+Ain Sokhna,La Vista 6 -Phase 2,La Vista Developments,2,88269,88269,1765,14100000,5,8
+Ain Sokhna,La Vista 6 -Phase 1,La Vista Developments,2,75000,75000,1500,10500000,35,3
+Ain Sokhna,Riva-The Groove,DM DEVELOPMENT,2,76062,76062,1521,5552500,10,8
+Red Sea,Makadi Orascom Resort,Orascom Development,2,114096,114096,2282,9630000,10,8
+Ain Sokhna,Piacera,Tatweer Misr,2,46667,46667,933,4300000,,
+Ain Sokhna,Areej,Tatweer Misr,2,71500,71500,1430,11150000,,
+Ain Sokhna,Telal Al Sokhna,Ora Developers,2,68571,68571,1371,11250000,,
+Ain Sokhna,Aroma Residence,,2,53623,53623,1072,7100000,,
+Ain Sokhna,Il Monte Galala,Tatweer Misr,2,60963,60963,1219,5072250,,7
+Cairo,Reve Du Nil,Nouvara Developments,2,398243,398243,7965,18145000,15,5
+Cairo,Nile Pearl Tower,Saudi Egyptian Developers (SED),2,219867,219867,4397,27132600,,1.8
+Cairo,Tower H Marriot Residence,A Capital Holding,2,186872,186872,3737,32027500,10,6
+New Cairo,Eastown,SODIC,2,87790,87790,1756,15100000,,
+New Cairo,Zed East,Ora Developers,2,139130,139130,2783,16000000,2.5,
+North Coast,Amwaj,Al Ahly Sabbour,2,79578,79578,1592,7775000,,
+North Coast,Mountain View,Palm Hills Developments,2,102590,102590,2052,10175000,,
+6th of October,Grand Heights,Kuwaiti Egyptian Real Estate,2,35301,35301,706,12425000,,5
+6th of October,Joulz,Mountain View,2,69891,69891,1398,13500000,,
+New Capital,Scenario,Akam Developments,2,39688,39688,794,6205000,10,10
+New Cairo,Mivida Gardens,Emaar Misr,2,157579,157579,3152,17719254,36.5,5.8
+New Cairo,Rosail,Khaled Sabry Holding,2,73011,73011,1460,7153000,10,12
+Ain Sokhna,Coronado Beach,Tatweer Misr,2,23362,23362,467,2975000,,
