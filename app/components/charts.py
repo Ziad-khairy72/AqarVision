@@ -1,0 +1,95 @@
+"""Plotly chart builders using the AqarVision palette."""
+from __future__ import annotations
+
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+
+from app.config import CHART_SEQUENCE, COLORS
+
+
+def _style(fig: go.Figure, height: int = 360) -> go.Figure:
+    fig.update_layout(
+        height=height, margin=dict(l=10, r=10, t=50, b=10),
+        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(family="Cairo, sans-serif", color=COLORS["ink"]),
+        title=dict(font=dict(size=16, color=COLORS["green_700"])),
+        colorway=CHART_SEQUENCE, legend=dict(orientation="h", y=-0.15),
+    )
+    fig.update_xaxes(gridcolor="#EFE9D8", zeroline=False)
+    fig.update_yaxes(gridcolor="#EFE9D8", zeroline=False)
+    return fig
+
+
+def hbar(df: pd.DataFrame, x: str, y: str, title: str, x_label: str = "", color: str | None = None,
+         height: int | None = None) -> go.Figure:
+    d = df.sort_values(x, ascending=True)
+    fig = px.bar(d, x=x, y=y, orientation="h", title=title, text_auto=".3s",
+                 color_discrete_sequence=[color or COLORS["green_500"]],
+                 labels={x: x_label or x, y: ""})
+    fig.update_traces(marker_line_width=0, textposition="outside", cliponaxis=False)
+    return _style(fig, height or max(300, 26 * len(d) + 90))
+
+
+def vbar(df: pd.DataFrame, x: str, y: str, title: str, y_label: str = "", color: str | None = None) -> go.Figure:
+    fig = px.bar(df, x=x, y=y, title=title, text_auto=".3s",
+                 color_discrete_sequence=[color or COLORS["green_500"]], labels={y: y_label or y, x: ""})
+    fig.update_traces(marker_line_width=0)
+    return _style(fig)
+
+
+def donut(df: pd.DataFrame, names: str, values: str, title: str) -> go.Figure:
+    fig = px.pie(df, names=names, values=values, hole=0.55, title=title, color_discrete_sequence=CHART_SEQUENCE)
+    fig.update_traces(textinfo="percent+label")
+    fig.update_layout(showlegend=False)
+    return _style(fig)
+
+
+def histogram(df: pd.DataFrame, col: str, title: str, x_label: str, log_x: bool = False, nbins: int = 40) -> go.Figure:
+    d = df[df[col].notna()]
+    if log_x:
+        d = d[d[col] > 0]
+    fig = px.histogram(d, x=col, nbins=nbins, log_x=log_x, title=title, labels={col: x_label},
+                       color_discrete_sequence=[COLORS["green_500"]])
+    fig.update_traces(marker_line_width=0)
+    fig.update_layout(yaxis_title="Listings", bargap=0.04)
+    return _style(fig)
+
+
+def box(df: pd.DataFrame, x: str, y: str, title: str, y_label: str, log_y: bool = True) -> go.Figure:
+    d = df[df[y].notna() & df[x].notna()]
+    if log_y:
+        d = d[d[y] > 0]
+    fig = px.box(d, x=x, y=y, log_y=log_y, title=title, labels={y: y_label, x: ""},
+                 color_discrete_sequence=[COLORS["green_500"]])
+    fig.update_layout(xaxis_tickangle=-35)
+    return _style(fig, 420)
+
+
+def scatter(df: pd.DataFrame, x: str, y: str, color: str, title: str, hover: list[str]) -> go.Figure:
+    d = df[df[x].notna() & df[y].notna()]
+    fig = px.scatter(d, x=x, y=y, color=color, hover_data=hover, title=title, log_x=True, log_y=True,
+                     color_discrete_sequence=CHART_SEQUENCE, opacity=0.75)
+    return _style(fig, 420)
+
+
+def price_range_chart(min_p: float, pred: float, max_p: float) -> go.Figure:
+    fig = go.Figure()
+    fig.add_trace(go.Bar(x=[max_p - min_p], y=[""], base=[min_p], orientation="h", width=0.35,
+                         marker_color=COLORS["gold_light"], hoverinfo="skip", showlegend=False))
+    fig.add_trace(go.Scatter(x=[min_p, pred, max_p], y=["", "", ""], mode="markers+text",
+                             marker=dict(size=[14, 22, 14], color=[COLORS["green_300"], COLORS["green_700"], COLORS["green_300"]],
+                                         line=dict(color="#fff", width=2)),
+                             text=["Min", "Estimate", "Max"], textposition="top center",
+                             hovertemplate="EGP %{x:,.0f}<extra></extra>", showlegend=False))
+    fig.update_layout(title="Estimated price range (EGP)", xaxis_title="EGP", yaxis=dict(visible=False))
+    return _style(fig, 240)
+
+
+def prob_bar(probs: dict[str, float], title: str, top_label: str) -> go.Figure:
+    d = pd.DataFrame({"label": list(probs.keys()), "p": list(probs.values())}).sort_values("p")
+    colors = [COLORS["gold"] if l == top_label else COLORS["green_300"] for l in d["label"]]
+    fig = go.Figure(go.Bar(x=d["p"], y=d["label"].str.replace("_", " ").str.title(), orientation="h",
+                           marker_color=colors, text=[f"{v:.1%}" for v in d["p"]], textposition="outside"))
+    fig.update_layout(title=title, xaxis=dict(range=[0, 1.12], tickformat=".0%"))
+    return _style(fig, 60 * len(d) + 110)

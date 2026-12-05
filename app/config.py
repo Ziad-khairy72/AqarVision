@@ -1,0 +1,48 @@
+"""Central configuration for the AqarVision Streamlit frontend."""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+APP_DIR = Path(__file__).resolve().parent
+ROOT_DIR = APP_DIR.parent
+
+# Data / model locations (read-only from the frontend's point of view)
+DATA_DIR = ROOT_DIR / "data" / "processed"
+LISTINGS_CSV = DATA_DIR / "egypt_real_estate_listings_1000.csv"
+BENCHMARKS_CSV = DATA_DIR / "compound_benchmarks_egp_per_sqm.csv"
+CV_CLASSES_JSON = ROOT_DIR / "src" / "cv" / "classes.json"
+CV_CHECKPOINT = ROOT_DIR / "models" / "cv_model.pth"
+CSS_FILE = APP_DIR / "styles" / "theme.css"
+
+# Backend connection (override with env var AQARVISION_API_URL or the sidebar field)
+DEFAULT_BACKEND_URL = os.getenv("AQARVISION_API_URL", "http://127.0.0.1:8000").rstrip("/")
+
+# Request timeouts in seconds (connect, read)
+TIMEOUTS = {
+    "health": (3, 5),
+    "metadata": (3, 15),
+    "predict": (3, 30),
+    "chat": (3, 90),      # RAG retrieval + Gemini call can be slow on first request
+    "image": (3, 90),     # first call loads the CV model
+}
+
+# Image upload rules (mirror api/main.py)
+MAX_IMAGE_BYTES = 5 * 1024 * 1024
+ALLOWED_IMAGE_EXT = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "webp": "image/webp"}
+
+# Brand palette
+COLORS = {
+    "green_900": "#0B2E22",
+    "green_700": "#0F3D2E",
+    "green_500": "#1F6B4F",
+    "green_300": "#5E9B82",
+    "gold": "#C9A24B",
+    "gold_light": "#E6D3A3",
+    "cream": "#FAF7F0",
+    "ink": "#1B2A24",
+    "muted": "#6B7A73",
+    "danger": "#B3412F",
+}
+CHART_SEQUENCE = [COLORS["green_500"], COLORS["gold"], COLORS["green_700"], COLORS["green_300"],
+                  COLORS["gold_light"], "#8C6D2A", "#A9C7B8"]

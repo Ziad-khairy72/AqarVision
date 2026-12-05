@@ -1,0 +1,8 @@
+.block-container, [data-testid="stMarkdownContainer"], [data-testid="stChatMessage"],
+.stTextInput label, .stSelectbox label, .stNumberInput label, .stCheckbox label, .stRadio label,
+.stFileUploader label, .stTabs [data-baseweb="tab-list"], .hero, .card, .empty, .note {
+  direction: rtl; text-align: right;
+}
+.stTabs [data-baseweb="tab-list"] { justify-content: flex-start; }
+/* numbers, URLs, code and charts stay left-to-right */
+code, pre, .js-plotly-plot, [data-testid="stDataFrame"] { direction: ltr; text-align: left; }

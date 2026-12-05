@@ -1,0 +1,12 @@
+# AqarVision Streamlit frontend. Install in addition to (or alongside) the backend requirements.txt.
+# Lower bounds only: pandas / numpy / pillow are already pinned by the backend file and are NOT repinned here.
+streamlit>=1.50
+plotly>=5.24
+requests>=2.31
+reportlab>=4.0
+pandas
+numpy
+pillow
+# Optional: enables the Arabic subtitle in the PDF report (report works without them)
+arabic-reshaper>=3.0
+python-bidi>=0.5
