@@ -16,6 +16,7 @@ if str(ROOT_DIR) not in sys.path:
 
 from src.cv.predict import predict_image
 from src.ml.predict import get_metadata, predict_price
+from src.nlp.predict import ask_aqarvision
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("aqarvision.api")
@@ -154,12 +155,16 @@ def predict_property_price(payload: PropertyInput):
 
 @app.post("/chat", response_model=ChatResponse)
 def chat_with_assistant(payload: ChatRequest):
-    # TODO (Mirna): Replace with NLP chatbot response
-    return {
-        "session_id": payload.session_id,
-        "reply": f"[NLP Placeholder] استلمت سؤالك: '{payload.message}'. سيتم ربط موديل الشات بوت هنا.",
-        "status": "placeholder",
-    }
+    try:
+        reply_text = ask_aqarvision(payload.message)
+        return {
+            "session_id": payload.session_id,
+            "reply": reply_text,
+            "status": "success",
+        }
+    except Exception as exc:
+        logger.exception("Unexpected error during NLP chatbot response")
+        raise HTTPException(status_code=500, detail="Internal error while generating chatbot response.") from exc
 
 
 @app.post("/analyze-image", response_model=ImageAnalysisResponse)
