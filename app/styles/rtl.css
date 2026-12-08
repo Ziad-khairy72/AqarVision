@@ -1,8 +1,9 @@
-.block-container, [data-testid="stMarkdownContainer"], [data-testid="stChatMessage"],
-.stTextInput label, .stSelectbox label, .stNumberInput label, .stCheckbox label, .stRadio label,
-.stFileUploader label, .stTabs [data-baseweb="tab-list"], .hero, .card, .empty, .note {
-  direction: rtl; text-align: right;
-}
-.stTabs [data-baseweb="tab-list"] { justify-content: flex-start; }
+.block-container,[data-testid="stMarkdownContainer"],[data-testid="stChatMessage"],
+.stTextInput label,.stSelectbox label,.stNumberInput label,.stCheckbox label,.stRadio label,
+.stFileUploader label,.stTabs [data-baseweb="tab-list"],.hero,.card,.empty,.note{direction:rtl;text-align:right}
+.stTabs [data-baseweb="tab-list"]{justify-content:flex-start}
+/* lists inside chat answers (nested bullets were drifting to the far left) */
+[data-testid="stChatMessage"] ul,[data-testid="stChatMessage"] ol,[data-testid="stChatMessage"] li{direction:rtl;text-align:right}
+[data-testid="stChatMessage"] ul,[data-testid="stChatMessage"] ol{padding-inline-start:1.4rem;padding-inline-end:0}
 /* numbers, URLs, code and charts stay left-to-right */
-code, pre, .js-plotly-plot, [data-testid="stDataFrame"] { direction: ltr; text-align: left; }
+code,pre,.js-plotly-plot,[data-testid="stDataFrame"]{direction:ltr;text-align:left}

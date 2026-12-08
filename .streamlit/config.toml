@@ -1,0 +1,16 @@
+# Forces ONE theme regardless of the browser/OS dark-light setting.
+# (Light text on the old cream background was what made the chat unreadable.)
+[theme]
+base = "dark"
+primaryColor = "#22D3EE"
+backgroundColor = "#070B14"
+secondaryBackgroundColor = "#0E1626"
+textColor = "#EAF0FF"
+font = "sans serif"
+
+[theme.sidebar]
+backgroundColor = "#0A1222"
+secondaryBackgroundColor = "#111B30"
+
+[client]
+toolbarMode = "minimal"

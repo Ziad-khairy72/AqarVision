@@ -8,6 +8,7 @@ import inspect
 import streamlit as st
 
 from app.config import CSS_FILE, APP_DIR
+from app.components.effects import background_effects
 from app.utils.i18n import is_rtl, t
 
 
@@ -16,6 +17,7 @@ def inject_css() -> None:
     if is_rtl():
         css += "\n" + (APP_DIR / "styles" / "rtl.css").read_text(encoding="utf-8")
     st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+    background_effects()
 
 
 def hero(title: str, subtitle: str) -> None:

@@ -3,6 +3,7 @@ from __future__ import annotations
 import streamlit as st
 
 from app.components import charts
+from app.config import COLORS
 from app.components.ui import empty_state, hero, kpi, K_DF, K_PLOT
 from app.utils import data as D
 from app.utils import state
@@ -67,7 +68,7 @@ def render(nav_pages: dict) -> None:
         a, b = st.columns(2)
         a.plotly_chart(charts.hbar(cs.head(15), "listings", "city", t("listings_by_city"), "Listings"), **K_PLOT)
         top = cs.dropna(subset=["median_ppsqm_egp"]).sort_values("median_ppsqm_egp", ascending=False).head(15)
-        b.plotly_chart(charts.hbar(top, "median_ppsqm_egp", "city", t("median_ppsqm_by_city"), "EGP / m²", color="#C9A24B"),
+        b.plotly_chart(charts.hbar(top, "median_ppsqm_egp", "city", t("median_ppsqm_by_city"), "EGP / m²", color=COLORS["amber"]),
                        **K_PLOT)
         st.dataframe(cs, **K_DF, hide_index=True)
 
@@ -76,7 +77,7 @@ def render(nav_pages: dict) -> None:
         a, b = st.columns(2)
         a.plotly_chart(charts.hbar(ts, "listings", "propertyType", "Listings by property type", "Listings"), **K_PLOT)
         tp = ts.dropna(subset=["median_ppsqm_egp"])
-        b.plotly_chart(charts.hbar(tp, "median_ppsqm_egp", "propertyType", "Median price per m² by type", "EGP / m²", color="#C9A24B"),
+        b.plotly_chart(charts.hbar(tp, "median_ppsqm_egp", "propertyType", "Median price per m² by type", "EGP / m²", color=COLORS["amber"]),
                        **K_PLOT)
         st.dataframe(ts, **K_DF, hide_index=True)
 

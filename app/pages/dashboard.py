@@ -3,6 +3,7 @@ from __future__ import annotations
 import streamlit as st
 
 from app.components import charts
+from app.config import COLORS
 from app.components.ui import empty_state, hero, kpi, K_LINK, K_PLOT
 from app.utils import data as D
 from app.utils import state
@@ -52,7 +53,7 @@ def render(nav_pages: dict) -> None:
     with b:
         top = cs.dropna(subset=["median_ppsqm_egp"]).sort_values("median_ppsqm_egp", ascending=False).head(12)
         st.plotly_chart(charts.hbar(top, "median_ppsqm_egp", "city", t("median_ppsqm_by_city"), "EGP / m²",
-                                    color="#C9A24B"), **K_PLOT)
+                                    color=COLORS["amber"]), **K_PLOT)
     c, d = st.columns(2)
     with c:
         tiers = L["dealTier"].value_counts().rename_axis("tier").reset_index(name="count")

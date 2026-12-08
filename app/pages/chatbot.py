@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import re
+import time
 import uuid
 
 import streamlit as st
@@ -9,6 +11,13 @@ from app.utils import state
 from app.utils.i18n import SUGGESTED_QUESTIONS, get_lang, t
 
 _FALLBACK_MARKERS = ("[نتائج البحث المباشر", "[تعذر الاتصال بـ Gemini")
+
+
+def _typewriter(text: str):
+    """Word-by-word reveal so answers feel live (the backend returns the full reply at once)."""
+    for chunk in re.findall(r"\S+\s*|\s+", text):
+        yield chunk
+        time.sleep(0.012)
 
 
 def _ensure():
@@ -28,7 +37,7 @@ def _ask(question: str) -> None:
             reply = res.data.get("reply", "")
             # Backend returns the session id; keep it so every request uses the same one.
             st.session_state["chat_session_id"] = res.data.get("session_id", st.session_state["chat_session_id"])
-            st.markdown(reply)
+            st.write_stream(_typewriter(reply))
             direct = any(m in reply for m in _FALLBACK_MARKERS)
             if direct:
                 st.caption("ℹ️ Showing direct data results — the Gemini answer is unavailable (API key missing or call failed).")

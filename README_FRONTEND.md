@@ -1,6 +1,6 @@
 # AqarVision — Streamlit Frontend
 
-Dark-green / warm-white / gold dashboard for the existing FastAPI backend (`api/main.py`).
+Dark-navy glass dashboard (cyan / violet / amber, animated skyline + network background) for the existing FastAPI backend (`api/main.py`).
 The backend is untouched; the frontend only talks to it over HTTP.
 
 ## Run

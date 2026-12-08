@@ -31,18 +31,10 @@ TIMEOUTS = {
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 ALLOWED_IMAGE_EXT = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "webp": "image/webp"}
 
-# Brand palette
+# Brand palette (dark navy + cyan / violet / amber, same identity as the showcase page)
 COLORS = {
-    "green_900": "#0B2E22",
-    "green_700": "#0F3D2E",
-    "green_500": "#1F6B4F",
-    "green_300": "#5E9B82",
-    "gold": "#C9A24B",
-    "gold_light": "#E6D3A3",
-    "cream": "#FAF7F0",
-    "ink": "#1B2A24",
-    "muted": "#6B7A73",
-    "danger": "#B3412F",
+    "cyan": "#22D3EE", "cyan_soft": "#67E8F9", "violet": "#A78BFA", "amber": "#FBBF24", "amber_soft": "#FDE68A",
+    "rose": "#FB7185", "ink": "#EAF0FF", "muted": "#9AA8C7", "grid": "rgba(148,163,200,.14)",
 }
-CHART_SEQUENCE = [COLORS["green_500"], COLORS["gold"], COLORS["green_700"], COLORS["green_300"],
-                  COLORS["gold_light"], "#8C6D2A", "#A9C7B8"]
+CHART_SEQUENCE = [COLORS["cyan"], COLORS["amber"], COLORS["violet"], COLORS["cyan_soft"],
+                  COLORS["rose"], COLORS["amber_soft"], "#A5B4FC"]
