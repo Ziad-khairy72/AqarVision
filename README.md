@@ -2,6 +2,8 @@
 
 **🏡 Egypt Real Estate Price Prediction & Azure ML Lifecycle System ☁️**
 
+![AqarVision DEPI Infographic](docs/aqarvision_infographic.jpg)
+
 AqarVision is an end-to-end Machine Learning project developed as part of the Digital Egypt Pioneers Initiative (DEPI) - Microsoft ML Engineer track. The system aims to predict the fair market value of real estate properties in Egypt based on various features. Furthermore, it implements a complete cloud-based ML lifecycle on Azure ML, including experiment tracking with MLflow, model registration, and endpoint deployment.
 
 ## 👥 Team Members
